@@ -106,6 +106,7 @@
     /* Animation */
     /* 早めにしたいとき */
     --duration-fast: 0.3s;
+    --duration-normal: 0.6s;
     --ease-in-out-quart: 5vi;
     --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   }
@@ -1481,6 +1482,56 @@
         text-decoration: underline;
       }
     }
+  }
+
+  /* Animation */
+  [data-intro="1"] {
+    @media (scripting: enabled) {
+      :root:not([data-status="loaded"]) & {
+        clip-path: inset(0% 100% 0% 0%);
+      }
+
+      :root[data-status="loaded"] & {
+      clip-path: inset(0%);
+      transition: var(--duration-normal) var(--ease-out-quart);
+      transition-property: clip-path;
+      }
+    }
+
+  }
+  [data-intro="2"] {
+    @media (scripting: enabled) {
+      :root:not([data-status="loaded"]) & {
+        translate: 0 2rem;
+        opacity: 0;
+      }
+
+      :root[data-status="loaded"] & {
+        translate: 0;
+      transition: var(--duration-normal) var(--ease-out-quart);
+      transition-property: translate, opacity;
+      transition-delay: 0.4s;
+      opacity: 1;
+      }
+    }
+
+  }
+  [data-intro="3"],
+  [data-intro="4"] {
+    @media (scripting: enabled) {
+      :root:not([data-status="loaded"]) & {
+        opacity: 0;
+      }
+
+      :root[data-status="loaded"] & {
+
+      transition: var(--duration-normal) ease;
+      transition-property: translate, opacity;
+      transition-delay: 1s;
+      opacity: 1;
+      }
+    }
+
   }
 
 }

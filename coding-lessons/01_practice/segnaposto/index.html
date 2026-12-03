@@ -40,7 +40,8 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-    <script src="/scripts/libs/invoker-polyfill.js" defer></script>
+    <script src="scripts/libs/invoker-polyfill.js" defer></script>
+    <script src="scripts/libs/main.js" defer></script>
   </head>
 
   <body>
@@ -123,16 +124,17 @@
                 width="954"
                 height="636"
                 decoding="async"
+                data-intro="1"
               />
             </figure>
-            <p class="hero__caption" lang="it">Segnaposto</p>
-            <div class="hero__head">
+            <p class="hero__caption" lang="it" data-intro="2">Segnaposto</p>
+            <div class="hero__head" data-intro="3">
               <p class="hero__lead">
                 <span>街角に、架空の</span>
                 <span>イタリアンを。</span>
               </p>
             </div>
-            <div class="hero__body">
+            <div class="hero__body" data-intro="4">
               <p class="hero__text">
                 <span>素材にこだわった</span>
                 <span>
